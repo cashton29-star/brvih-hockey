@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRVIH Hockey | Team Hub</title>
+<style>
+:root{--red:#b5122b;--red2:#8f0d22;--ink:#111318;--muted:#6b7280;--paper:#f4f5f7;--line:#e4e6eb;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,Helvetica,sans-serif}
+header{background:linear-gradient(115deg,#101116 0%,#24252b 65%,#8f0d22 150%);color:white;padding:22px max(22px,calc((100vw - 1200px)/2));border-bottom:5px solid var(--red)}
+.brand{display:flex;align-items:center;gap:15px}.crest{width:58px;height:66px;border:2px solid #fff;clip-path:polygon(0 0,100% 0,100% 68%,50% 100%,0 68%);display:grid;place-items:center;font-weight:900;font-size:16px;background:var(--red);letter-spacing:-1px}.brand h1{margin:0;font-size:28px;letter-spacing:2px}.brand p{margin:4px 0 0;color:#d5d5d8;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}nav button{border:1px solid #55565c;background:transparent;color:#eee;padding:10px 14px;border-radius:6px;cursor:pointer;font-weight:700}nav button.active,nav button:hover{background:var(--red);border-color:var(--red);color:white}
+main{max-width:1200px;margin:26px auto;padding:0 22px}.hero{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:22px}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--red);font-weight:800}.hero h2{font-size:30px;margin:5px 0}.hero p{margin:0;color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{font:inherit}.primary,.secondary,.danger{border:0;border-radius:6px;padding:10px 14px;font-weight:800;cursor:pointer}.primary{background:var(--red);color:white}.primary:hover{background:var(--red2)}.secondary{background:#eceef2;color:#222}.danger{background:#fff0f1;color:#a00}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.card,.panel{background:white;border:1px solid var(--line);border-radius:10px;padding:18px;box-shadow:0 3px 12px #15192208}.metric-label{color:var(--muted);font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}.metric{font-size:30px;font-weight:900;margin:8px 0 2px}.metric-sub{color:var(--muted);font-size:12px}.panel{margin-bottom:16px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.panel h3{margin:0;font-size:16px}.section{display:none}.section.active{display:block}.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:550px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:13px}th{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}td strong{font-weight:800}.tag{display:inline-block;background:#fce8ec;color:var(--red2);padding:4px 7px;border-radius:20px;font-size:10px;font-weight:800}.player{display:flex;align-items:center;gap:10px}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fce8ec;color:var(--red);font-weight:900}.muted{color:var(--muted)}.empty{padding:28px;text-align:center;color:var(--muted)}.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.field label{display:block;font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}.field input,.field select{width:100%;padding:10px;border:1px solid #d9dce2;border-radius:6px;font:inherit;background:white}.form-actions{display:flex;gap:8px;align-items:end}.barrow{display:grid;grid-template-columns:90px 1fr 35px;gap:10px;align-items:center;margin:12px 0;font-size:12px}.bar{height:10px;border-radius:20px;background:#f0dce0;overflow:hidden}.bar span{display:block;height:100%;background:var(--red);border-radius:20px}.note{background:#fff8e8;border:1px solid #f0dfb8;padding:12px;border-radius:8px;color:#69501a;font-size:12px;line-height:1.5}.footer{padding:24px;text-align:center;color:#858993;font-size:11px}
+@media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.formgrid{grid-template-columns:repeat(2,1fr)}.hero{align-items:start;flex-direction:column}}
+@media(max-width:480px){.cards{grid-template-columns:1fr 1fr;gap:8px}.card{padding:13px}.metric{font-size:24px}.formgrid{grid-template-columns:1fr}.brand h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="crest" aria-label="BRVIH placeholder crest">B<br>H</div>
+    <div><h1>BRVIH HOCKEY</h1><p>Team hub · compete together</p></div>
+  </div>
+  <nav aria-label="Main navigation">
+    <button class="active" data-tab="overview">Overview</button><button data-tab="roster">Roster</button><button data-tab="games">Game log</button><button data-tab="leaderboard">Leaderboard</button><button data-tab="analytics">Analytics</button><button data-tab="manage">Manage data</button>
+  </nav>
+</header>
+<main>
+<section id="overview" class="section active">
+  <div class="hero"><div><div class="eyebrow">Season dashboard</div><h2>Built for the team.</h2><p>Track the season, celebrate the work, and keep everyone in the loop.</p></div><div class="actions"><button class="primary" onclick="showTab('manage')">＋ Add stats</button><button class="secondary" onclick="showTab('roster')">View roster</button></div></div>
+  <div class="cards" id="metrics"></div>
+  <div class="grid2"><div class="panel"><div class="panel-head"><h3>Recent games</h3><button class="secondary" onclick="showTab('games')">All games →</button></div><div id="recentGames"></div></div>
+  <div class="panel"><div class="panel-head"><h3>Scoring leaders</h3><span class="tag">POINTS</span></div><div id="topScorers"></div></div></div>
+</section>
+<section id="roster" class="section">
+  <div class="hero"><div><div class="eyebrow">The team</div><h2>Player roster</h2><p>Player profiles and season totals.</p></div><button class="primary" onclick="showTab('manage')">＋ Add player</button></div>
+  <div class="panel"><div class="table-wrap" id="rosterTable"></div></div>
+</section>
+<section id="games" class="section">
+  <div class="hero"><div><div class="eyebrow">Schedule & results</div><h2>Game log</h2><p>Keep a record of every matchup.</p></div><button class="primary" onclick="showTab('manage')">＋ Add game</button></div>
+  <div class="panel"><div class="table-wrap" id="gamesTable"></div></div>
+</section>
+<section id="leaderboard" class="section">
+  <div class="hero"><div><div class="eyebrow">Season leaders</div><h2>Leaderboard</h2><p>Rankings update automatically from player stats.</p></div></div>
+  <div class="panel"><div class="table-wrap" id="leaderTable"></div></div>
+</section>
+<section id="analytics" class="section">
+  <div class="hero"><div><div class="eyebrow">Team performance</div><h2>Analytics</h2><p>A quick look at scoring and team results.</p></div></div>
+  <div class="grid2"><div class="panel"><h3>Player points</h3><div id="pointsChart"></div></div><div class="panel"><h3>Season snapshot</h3><div id="snapshot"></div></div></div>
+</section>
+<section id="manage" class="section">
+  <div class="hero"><div><div class="eyebrow">Edit your team</div><h2>Manage data</h2><p>Add players and games, or update season stats.</p></div></div>
+  <div class="grid2">
+    <div class="panel"><div class="panel-head"><h3>Add a player</h3></div><form id="playerForm" class="formgrid">
+      <div class="field"><label>Player name</label><input name="name" required placeholder="Full name"></div><div class="field"><label>Number</label><input name="number" type="number" min="0" placeholder="e.g. 17"></div><div class="field"><label>Position</label><select name="position"><option>Forward</option><option>Defense</option><option>Goalie</option></select></div>
+      <div class="form-actions"><button class="primary">Save player</button></div>
+    </form></div>
+    <div class="panel"><div class="panel-head"><h3>Update player stats</h3></div><form id="statsForm" class="formgrid">
+      <div class="field"><label>Player</label><select name="player" id="statsPlayer"></select></div><div class="field"><label>Goals</label><input name="goals" type="number" min="0" value="0"></div><div class="field"><label>Assists</label><input name="assists" type="number" min="0" value="0"></div><div class="field"><label>Games played</label><input name="gp" type="number" min="0" value="0"></div><div class="form-actions"><button class="primary">Update stats</button></div>
+    </form></div>
+  </div>
+  <div class="panel"><div class="panel-head"><h3>Add a game result</h3></div><form id="gameForm" class="formgrid">
+    <div class="field"><label>Date</label><input name="date" type="date" required></div><div class="field"><label>Opponent</label><input name="opponent" required placeholder="Opponent"></div><div class="field"><label>BRVIH goals</label><input name="for" type="number" min="0" value="0"></div><div class="field"><label>Opponent goals</label><input name="against" type="number" min="0" value="0"></div><div class="field"><label>Result</label><select name="result"><option>Final</option><option>Upcoming</option></select></div><div class="form-actions"><button class="primary">Save game</button></div>
+  </form></div>
+  <div class="note">This starter site saves changes in the browser on the device being used. To share one live roster and stats page across the whole team, it will need a shared database or team-admin workflow. The sample players and games below are demo data—replace them with your real team information.</div>
+  <div class="panel"><div class="panel-head"><h3>Data tools</h3><div class="actions"><button class="secondary" onclick="exportData()">Export backup</button><button class="secondary" onclick="document.getElementById('importFile').click()">Import backup</button><button class="danger" onclick="resetData()">Reset demo data</button><input id="importFile" type="file" accept="application/json" hidden></div></div><p class="muted" style="font-size:12px">Export a JSON backup before changing devices or clearing browser data.</p></div>
+</section>
+</main>
+<div class="footer">BRVIH HOCKEY · TEAM HUB · Update the demo data with your team's official stats.</div>
+<script>
+const demo = {
+ players:[
+  {id:1,name:"Alex Morgan",number:9,position:"Forward",goals:12,assists:8,gp:14},
+  {id:2,name:"Jordan Lee",number:21,position:"Forward",goals:8,assists:11,gp:14},
+  {id:3,name:"Taylor Brooks",number:4,position:"Defense",goals:3,assists:9,gp:13},
+  {id:4,name:"Casey Reed",number:30,position:"Goalie",goals:0,assists:1,gp:12},
+  {id:5,name:"Riley Carter",number:16,position:"Forward",goals:6,assists:5,gp:11}
+ ],
+ games:[
+  {id:1,date:"2026-11-21",opponent:"Northfield",for:4,against:2,result:"Final"},
+  {id:2,date:"2026-11-15",opponent:"Hill School",for:2,against:3,result:"Final"},
+  {id:3,date:"2026-12-13",opponent:"Rival Prep",for:0,against:0,result:"Upcoming"}
+ ]
+};
+let data;
+try{data=JSON.parse(localStorage.getItem("brvih-data"))||demo}catch(e){data=demo}
+function save(){localStorage.setItem("brvih-data",JSON.stringify(data));render()}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function pts(p){return (+p.goals||0)+(+p.assists||0)}
+function showTab(id){document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));window.scrollTo({top:0,behavior:"smooth"});if(id==="manage")fillPlayerSelect()}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+function table(headers,rows){return `<table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.length?rows.join(""):`<tr><td colspan="${headers.length}" class="empty">No data yet.</td></tr>`}</tbody></table>`}
+function render(){
+ const wins=data.games.filter(g=>g.result==="Final"&&+g.for>+g.against).length,losses=data.games.filter(g=>g.result==="Final"&&+g.for<+g.against).length,ties=data.games.filter(g=>g.result==="Final"&&+g.for===+g.against).length,finals=wins+losses+ties;
+ const goals=data.players.reduce((a,p)=>a+(+p.goals||0),0),assists=data.players.reduce((a,p)=>a+(+p.assists||0),0);
+ document.getElementById("metrics").innerHTML=[["ROSTER",data.players.length,"players"],["RECORD",`${wins}-${losses}-${ties}`,"wins · losses · ties"],["GOALS",goals,"total player goals"],["POINTS",goals+assists,"goals + assists"]].map(x=>`<div class="card"><div class="metric-label">${x[0]}</div><div class="metric">${x[1]}</div><div class="metric-sub">${x[2]}</div></div>`).join("");
+ const recent=[...data.games].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4);
+ document.getElementById("recentGames").innerHTML=recent.length?table(["Date","Opponent","Score","Result"],recent.map(g=>`<tr><td>${esc(g.date)}</td><td><strong>${esc(g.opponent)}</strong></td><td>${g.result==="Upcoming"?"—":`${g.for}–${g.against}`}</td><td><span class="tag">${g.result==="Upcoming"?"UPCOMING":(+g.for>+g.against?"WIN":+g.for<+g.against?"LOSS":"TIE")}</span></td></tr>`)):'<div class="empty">No games added yet.</div>';
+ const leaders=[...data.players].sort((a,b)=>pts(b)-pts(a)).slice(0,5);
+ document.getElementById("topScorers").innerHTML=leaders.length?leaders.map((p,i)=>`<div class="barrow"><strong>${esc(p.name.split(" ")[0])}</strong><div class="bar"><span style="width:${Math.max(3,pts(p)/(Math.max(1,pts(leaders[0])))*100)}%"></span></div><strong>${pts(p)}</strong></div>`).join(""):'<div class="empty">Add players to see leaders.</div>';
+ const sorted=[...data.players].sort((a,b)=>pts(b)-pts(a));
+ document.getElementById("rosterTable").innerHTML=table(["Player","No.","Position","GP","G","A","PTS"],sorted.map(p=>`<tr><td><div class="player"><div class="avatar">${esc(p.name.split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase())}</div><strong>${esc(p.name)}</strong></div></td><td>${esc(p.number)}</td><td>${esc(p.position)}</td><td>${p.gp}</td><td>${p.goals}</td><td>${p.assists}</td><td><strong>${pts(p)}</strong></td></tr>`));
+ document.getElementById("gamesTable").innerHTML=table(["Date","Opponent","BRVIH","Opponent","Status"],[...data.games].sort((a,b)=>b.date.localeCompare(a.date)).map(g=>`<tr><td>${esc(g.date)}</td><td><strong>${esc(g.opponent)}</strong></td><td>${g.result==="Upcoming"?"—":g.for}</td><td>${g.result==="Upcoming"?"—":g.against}</td><td><span class="tag">${esc(g.result)}</span></td></tr>`));
+ document.getElementById("leaderTable").innerHTML=table(["Rank","Player","G","A","PTS","GP"],sorted.map((p,i)=>`<tr><td><strong>#${i+1}</strong></td><td>${esc(p.name)}</td><td>${p.goals}</td><td>${p.assists}</td><td><strong>${pts(p)}</strong></td><td>${p.gp}</td></tr>`));
+ document.getElementById("pointsChart").innerHTML=sorted.length?sorted.map(p=>`<div class="barrow"><strong>${esc(p.name.split(" ")[0])}</strong><div class="bar"><span style="width:${Math.max(2,pts(p)/(Math.max(1,pts(sorted[0])))*100)}%"></span></div><strong>${pts(p)}</strong></div>`).join(""):'<div class="empty">No player stats yet.</div>';
+ document.getElementById("snapshot").innerHTML=`<div class="cards" style="grid-template-columns:repeat(2,1fr)"><div><div class="metric-label">Games played</div><div class="metric">${finals}</div></div><div><div class="metric-label">Win rate</div><div class="metric">${finals?Math.round(wins/finals*100):0}%</div></div><div><div class="metric-label">Goals for</div><div class="metric">${data.games.filter(g=>g.result==="Final").reduce((a,g)=>a+(+g.for||0),0)}</div></div><div><div class="metric-label">Goals against</div><div class="metric">${data.games.filter(g=>g.result==="Final").reduce((a,g)=>a+(+g.against||0),0)}</div></div></div>`;
+ fillPlayerSelect();
+}
+function fillPlayerSelect(){const s=document.getElementById("statsPlayer");if(s)s.innerHTML=data.players.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")||'<option value="">Add a player first</option>'}
+document.getElementById("playerForm").addEventListener("submit",e=>{e.preventDefault();let f=new FormData(e.target);data.players.push({id:Date.now(),name:f.get("name"),number:+f.get("number")||0,position:f.get("position"),goals:0,assists:0,gp:0});e.target.reset();save()});
+document.getElementById("statsForm").addEventListener("submit",e=>{e.preventDefault();let f=new FormData(e.target),p=data.players.find(p=>p.id==f.get("player"));if(!p)return;p.goals=+f.get("goals")||0;p.assists=+f.get("assists")||0;p.gp=+f.get("gp")||0;save()});
+document.getElementById("gameForm").addEventListener("submit",e=>{e.preventDefault();let f=new FormData(e.target);data.games.push({id:Date.now(),date:f.get("date"),opponent:f.get("opponent"),for:+f.get("for")||0,against:+f.get("against")||0,result:f.get("result")});e.target.reset();save()});
+function exportData(){let a=document.createElement("a"),blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});a.href=URL.createObjectURL(blob);a.download="brvih-team-data.json";a.click();URL.revokeObjectURL(a.href)}
+document.getElementById("importFile").addEventListener("change",async e=>{let file=e.target.files[0];if(!file)return;try{let d=JSON.parse(await file.text());if(!Array.isArray(d.players)||!Array.isArray(d.games))throw Error();data=d;save();alert("Team data imported.")}catch(err){alert("That file isn't a valid BRVIH backup.")}e.target.value=""});
+function resetData(){if(confirm("Reset the site to its sample demo players and games?")){data=JSON.parse(JSON.stringify(demo));save()}}
+render();
+</script>
+</body>
+</html>
